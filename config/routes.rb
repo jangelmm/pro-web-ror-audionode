@@ -1,4 +1,8 @@
 Rails.application.routes.draw do
+  get "artists/index"
+  get "artists/show"
+  get "artists/new"
+  get "artists/edit"
   get "genres/index"
   get "genres/show"
   get "genres/new"

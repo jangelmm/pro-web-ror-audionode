@@ -41,7 +41,7 @@ class GenresController < ApplicationController
   end
 
   private
-    def genre_params
-      params.require(:genre).permit(:name, :description, :image)
-    end
+  def genre_params
+    params.require(:genre).permit(:name, :description, :image)
+  end
 end
