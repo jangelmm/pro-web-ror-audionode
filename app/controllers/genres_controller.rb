@@ -5,7 +5,7 @@ class GenresController < ApplicationController
 
   def show
     @genre   = Genre.find(params[:id])
-    @artists = @genre.artists.order(:number)
+    @artists = @genre.artists.order(:name)
   end
 
   def new
@@ -15,7 +15,7 @@ class GenresController < ApplicationController
   def create
     @genre = Genre.new(genre_params)
     if @genre.save
-      redirecto_to @genre, notice: "Genero creado"
+      redirect_to @genre, notice: "Genero creado"
     else
       render :new, status: :unprocessable_entity
     end

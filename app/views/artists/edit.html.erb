@@ -1,2 +1,5 @@
-<h1>Artists#edit</h1>
-<p>Find me in app/views/artists/edit.html.erb</p>
+<div class="contenido">
+    <h2>Editar: <%= @artist.name %></h2>
+    <%= render "form", artist: @artist %>
+    <%= link_to "Cancelar", genre_path(@genre)%>
+</div>

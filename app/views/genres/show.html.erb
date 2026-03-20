@@ -1,2 +1,66 @@
-<h1>Genres#show</h1>
-<p>Find me in app/views/genres/show.html.erb</p>
+<div class="contenido">
+
+    <div class="genero-header">
+        <div>
+            <h2><%= @genre.name %></h2>
+            <p class="descripcion"><%= @genre.description %></p>
+        </div>
+
+        <div class="acciones">
+            <%= link_to "Editar Genero", edit_genre_path(@genre), class: "btn btn-editar" %>
+            <%= link_to "← Todos los Generos", genres_path, class: "btn btn-volver" %>
+        </div>
+    </div>
+
+    <div class="seccion-artistas" >
+
+        <div class="artistas-header">
+            <h3>Artistas(<%= @genre.artists.count %>)</h3>
+            <%= link_to "+ Agregar artista", new_genre_artist_path(@genre), class: "btn btn-agregar" %>
+        </div>
+
+        <% if @artists.empty? %>
+            <p class="vacio">Este genero no tiene artistas aún.</p>
+        <% else %>
+            <table class="tabla-generos">
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Descripción</th>
+                        <th>Imagen</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <% @artists.each do |artist| %>
+                        <tr>    
+                            <td><%= artist.name %></td>
+                            <td><%= artist.description %></td>
+                            <td><%= image_tag artist.image, width: 100 %></td>
+                            <td>
+                                <%= 
+                                    link_to "Ver",
+                                    genre_artist_path(@genre, artist),
+                                    class: "btn btn-ver btn-xs"
+                                %>
+                                <%= link_to "Editar",
+                                    edit_genre_artist_path(@genre, artist),
+                                    class: "btn btn-editar btn-xs"
+                                %>
+                                <%= link_to "Eliminar",
+                                    new_genre_artist_path(@genre, artist),
+                                    data: {
+                                        turbo_method: :delete,
+                                        torbo_confirm: "¿Eliminar a #{artist.name}?",
+                                        class: "btn btn-eliminar btn-xs"
+                                    }
+                                %> 
+                            </td>
+                        </tr>
+                    <% end %>
+                </tbody> 
+            </table>
+        <% end %>
+    </div>
+</div>

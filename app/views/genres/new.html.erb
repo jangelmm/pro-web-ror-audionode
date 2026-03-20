@@ -1,2 +1,5 @@
-<h1>Genres#new</h1>
-<p>Find me in app/views/genres/new.html.erb</p>
+<div class="contenido">
+    <h2>Nuevo Genero</h2>
+    <%= render "form", genre: @genre %>
+    <%= link_to "Cancelar", genres_path %>
+</div>

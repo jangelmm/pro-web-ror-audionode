@@ -1,2 +1,37 @@
-<h1>Genres#index</h1>
-<p>Find me in app/views/genres/index.html.erb</p>
+<div class="contenido">
+    <h2>Generos</h2>
+
+    <% if @genres.empty? %>
+        <p> No hay generos aún. <%= link_to "Crea el primero", new_genre_path %></p>
+    <% else %>
+        <div class="grilla-equipos">
+            <% @genres.each do |genre| %>
+                <div class="tarjeta-equipo">
+                   <h3><% genre.name %></h3>
+                    <p class="description"> <%= genre.description %></p>
+
+                    <p class="conteo">
+                        <%= genre.artists.count %>
+                        <%= genre.artists.count == 1 ? "artista" : "artistas" %>
+                    </p>  
+
+                    <p class="imagen">
+                        <%= image_tag genre.image, width: 100 %>
+                    </p>
+
+                    <div class="acciones">
+                        <%= link_to "Ver genero", genre_path(genre), class: "btn btn-ver" %>
+                        <%= link_to "Editar", edit_genre_path(genre), class: "btn btn-editar" %> 
+                        <%= link_to "Eliminar", genre_path(genre),
+                            data: {
+                                turbo_method: :delete,
+                                    turbo_confirm: "¿Eliminar #{genre.name} y todos sus artistas? "
+                                },
+                                class: "btn btn-eliminar" 
+                        %>
+                    </div>
+                </div>
+            <% end %> 
+        </div>
+    <% end %>
+</div>

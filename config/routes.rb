@@ -1,12 +1,4 @@
 Rails.application.routes.draw do
-  get "artists/index"
-  get "artists/show"
-  get "artists/new"
-  get "artists/edit"
-  get "genres/index"
-  get "genres/show"
-  get "genres/new"
-  get "genres/edit"
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
@@ -20,9 +12,11 @@ Rails.application.routes.draw do
   # Defines the root path route ("/")
   # root "posts#index"
 
-  resources :genres do
-    resources :artists, only: [ :new, :create, :destroy, :edit, :update ]
-  end
+  Rails.application.routes.draw do
+    resources :genres do
+      resources :artists
+    end
 
-  root "genres#index"
+    root "genres#index"
+  end
 end

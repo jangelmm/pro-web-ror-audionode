@@ -15,7 +15,7 @@ class ArtistsController < ApplicationController
   def create
     @artist = @genre.artists.build(artist_params)
     if @artist.save
-      redirect_to @artist, notice: "#{@artist.name} agregado al equipo"
+      redirect_to @genre, notice: "#{@artist.name} agregado al equipo"
     else
       render :new, status: :unprocessable_entity
     end
@@ -24,7 +24,7 @@ class ArtistsController < ApplicationController
   def destroy
     @artist = @genre.artists.find(params[:id])
     @artist.destroy
-    redirect_to @artist, notice: "Genero eliminado"
+    redirect_to @genre, notice: "Genero eliminado"
   end
 
   def edit

@@ -1,0 +1,38 @@
+<%= form_with model: [@genre, @artist] do |f| %>
+
+        <% if @artist.errors.any? %>
+            <div class="errores">
+                <% @artist.errors.full_message.each do |msg| %>
+                    <p> <%= msg %> </p>
+                <% end %>
+            </div>
+        <% end %>
+
+        <div class="campo">
+            <%= f.label :name, "Nombre" %>
+            <%= f.text_field :name, placeholder: "Ej. Modern Talking" %>
+        </div>
+
+        <div class="campo">
+            <%= f.label :link, "Link de Playlist" %>
+            <%= f.url_field :link %>
+        </div>
+
+        <div class="campo">
+            <%= f.label :image, "Imagen principal" %>
+            <%= f.file_field :image %>
+        </div>
+
+        <div class="campo">
+            <%= f.label :description, "Descripcion" %>
+            <%= f.rich_text_area :description %>
+        </div>
+
+        <div class="campo">
+            <%= f.label :audio, "Audio o pista principal" %>
+            <%= f.file_field :audio%>
+        </div>
+
+        <%= f.submit artist.new_record? ? "Crear Artista" : "Guardar Cambios" %>
+
+    <% end %>

@@ -1,2 +1,37 @@
-<h1>Artists#show</h1>
-<p>Find me in app/views/artists/show.html.erb</p>
+<div class="contenido">
+    <div class="artista-header">
+        <div>
+            <h2><%= @artist.name %></h2>
+        </div>
+        
+        <div class="acciones">
+            <%= link_to "Editar Artista", edit_genre_artist_path(@artist), class: "btn btn-editar" %>
+            <%= link_to "← Todos los Artistitas de #{@genre.name}", genre_path, class: "btn btn-volver" %>
+        </div>
+    </div> 
+
+    <div class="artista-seccion">
+        <div class="artista-img-prin">
+            <% if @artist.image.attached? %>
+                <%= image_tag @artist.thumbnail, width: 100, alt: @artist.name %>
+            <% else %>
+                <%= image_tag "placeholder.png", width: 100 %>
+            <% end %>
+        </div>
+
+        <div class="artista-descripcion">
+            <%= @artist.description %>
+        </div>
+
+        <div class="artista-elementos">
+            <div class="artista-audio">
+                <%= audio_tag url_for(@artist.audio), controls: true if @artist.audio.attached? %>
+            </div>
+
+            <div class="artista-link">
+                <%= link_to "Ver playlist", @artist.link %>
+            </div>
+            
+        </div>
+    </div>
+</div>

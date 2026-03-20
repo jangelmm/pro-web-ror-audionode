@@ -1,0 +1,26 @@
+<%= form_with model: genre do |f| %>
+    <% if genre.errors.any? %>
+        <div class="errores">
+            <% genre.errors.full_messages.each do |msg| %>
+                <p><%= msg %></p>
+            <% end %>
+        </div>
+    <% end %>
+
+    <div class="campo">
+        <%= f.label :name, "Nombre del genero" %>
+        <%= f.text_field :name, placeholder: "Ej. Rock" %>
+    </div> 
+
+    <div class="campo">
+        <%= f.label :description, "Descripcion" %>
+        <%= f.text_area :description %>
+    </div>
+
+    <div class="campo">
+        <%= f.label :image, "Imagen o Icono" %>
+        <%= f.file_field :image %>
+    </div>
+
+    <%= f.submit genre.new_record? ? "Crear Genero" : "Guardar Cambios" %>
+<% end %>

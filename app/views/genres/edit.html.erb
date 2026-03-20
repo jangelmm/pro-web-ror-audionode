@@ -1,2 +1,5 @@
-<h1>Genres#edit</h1>
-<p>Find me in app/views/genres/edit.html.erb</p>
+<div class="contenido">
+    <h2>Editar: <%= @genre.name %> </h2>
+    <%= render "form", genre: @genre %>
+    <%= link_to "Cancelar", genre_path(@genre) %>
+</div>
