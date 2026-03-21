@@ -2,14 +2,15 @@
 <html>
   <head>
     <title>Generos Musicales</title>
-    <meta name="viewport" concent="width=device-width,initial-scale=1">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
-    <%= stylesheet_link_tag "application" %>
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload"  %>
+    <%= stylesheet_link_tag "actiontext", "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
-
   <body>
+
     <header>
       <h1><%= link_to "Generos y Artistas Musicales", genres_path %></h1>
       <%= link_to "+ Nuevo Genero", new_genre_path %>

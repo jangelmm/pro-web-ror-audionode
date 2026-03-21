@@ -36,7 +36,7 @@
                     <% @artists.each do |artist| %>
                         <tr>    
                             <td><%= artist.name %></td>
-                            <td><%= artist.description %></td>
+                            <td><%= truncate(artist.description.to_plain_text, length: 100) %></td>
                             <td><%= image_tag artist.image, width: 100 %></td>
                             <td>
                                 <%= 
@@ -49,11 +49,11 @@
                                     class: "btn btn-editar btn-xs"
                                 %>
                                 <%= link_to "Eliminar",
-                                    new_genre_artist_path(@genre, artist),
+                                    genre_artist_path(@genre, artist),
                                     data: {
                                         turbo_method: :delete,
-                                        torbo_confirm: "¿Eliminar a #{artist.name}?",
-                                        class: "btn btn-eliminar btn-xs"
+                                        turbo_confirm: "¿Eliminar a #{artist.name}?",
+                                        class: "btn btn-eliminar"
                                     }
                                 %> 
                             </td>

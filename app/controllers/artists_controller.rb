@@ -35,7 +35,7 @@ class ArtistsController < ApplicationController
     @artist = @genre.artists.find(params[:id])
 
     if @artist.update(artist_params)
-      redirect_to @genre, notice: "#{artist.name} actualizado"
+      redirect_to @genre, notice: "#{@artist.name} actualizado"
     else
       render :edit, status: :unprocessable_entity
     end

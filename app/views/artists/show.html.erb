@@ -5,8 +5,8 @@
         </div>
         
         <div class="acciones">
-            <%= link_to "Editar Artista", edit_genre_artist_path(@artist), class: "btn btn-editar" %>
-            <%= link_to "← Todos los Artistitas de #{@genre.name}", genre_path, class: "btn btn-volver" %>
+            <%= link_to "Editar Artista", edit_genre_artist_path(@genre, @artist), class: "btn btn-editar" %>
+            <%= link_to "← Todos los Artistitas de #{@genre.name}", genre_path(@genre), class: "btn btn-volver" %>
         </div>
     </div> 
 

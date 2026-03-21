@@ -12,11 +12,10 @@ Rails.application.routes.draw do
   # Defines the root path route ("/")
   # root "posts#index"
 
-  Rails.application.routes.draw do
-    resources :genres do
-      resources :artists
-    end
 
-    root "genres#index"
+  resources :genres do
+    resources :artists
   end
+
+  root "genres#index"
 end

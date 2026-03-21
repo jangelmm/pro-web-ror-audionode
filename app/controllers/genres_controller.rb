@@ -22,12 +22,12 @@ class GenresController < ApplicationController
   end
 
   def edit
-    @genre = Gender.find(params[:id])
+    @genre = Genre.find(params[:id])
   end
 
   def update
     @genre = Genre.find(params[:id])
-    if @genre.update(team_params)
+    if @genre.update(genre_params)
       redirect_to @genre, notice: "Genero actualizado"
     else
       render :edit, status: :unprocessable_entity
